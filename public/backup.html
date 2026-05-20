@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>MNT School Alarm</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background-color: #f0f0f0; }
+        h1 { color: #2c3e50; }
+        .sound-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 10px;
+            margin: 10px;
+            transition: 0.3s;
+        }
+        .sound-btn:hover { background-color: #2980b9; transform: scale(1.05); }
+        .sound-btn:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+    <h1> MNT School Alarm</h1>
+    <hr>
+    <div id="clock" style="font-size: 48px; font-weight: bold; color: #e74c3c; margin: 20px 0;">
+        00:00:00
+    </div>
+
+    <hr>
+    
+    <button class="sound-btn" onclick="playSound('bell.mp3')">🔔 ออดเข้าเรียน</button>
+    <button class="sound-btn" onclick="alert('ยังไม่มีไฟล์เสียงเพลงชาติ!')">🇹🇭 เพลงชาติ</button>
+
+    <script>
+        function playSound(filename) {
+            // สั่งเล่นเสียง
+            var audio = new Audio('/sounds/' + filename);
+            audio.play();
+        }
+
+        // ฟังก์ชันอัปเดตเวลา
+    function updateClock() {
+        const now = new Date();
+        
+        // แปลงเวลาเป็นรูปแบบไทย (ชั่วโมง:นาที:วินาที)
+        const timeString = now.toLocaleTimeString('th-TH', { 
+            hour12: false, // ใช้แบบ 24 ชั่วโมง
+            hour: '2-digit', 
+            minute: '2-digit', 
+            second: '2-digit' 
+        });
+
+        // เอาเวลาไปใส่ในกล่อง id="clock"
+        document.getElementById('clock').innerText = timeString;
+    }
+
+    // สั่งให้ทำซ้ำทุกๆ 1 วินาที (1000 มิลลิวินาที)
+    setInterval(updateClock, 1000);
+
+    // เรียกครั้งแรกทันทีไม่ต้องรอ 1 วิ
+    updateClock();
+
+    // --- (โค้ดเล่นเสียงเดิมของคุณอยู่ตรงนี้) ---
+    function playSound(filename) {
+        var audio = new Audio('sounds/' + filename);
+        audio.play();
+    }
+    </script>
+
+</body>
+</html>

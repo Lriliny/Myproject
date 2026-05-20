@@ -1,0 +1,587 @@
+/* =========================================
+   1. CORE STYLES & LAYOUT
+   ========================================= */
+   @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500;600;700&display=swap');
+
+   body {
+       margin: 0;
+       padding: 0;
+       font-family: 'Kanit', sans-serif;
+       background-color: #f0f2f5;
+       background-image: url('../images/bg.jpg');
+       background-size: cover;
+       background-position: center;
+       background-attachment: fixed;
+       height: 100vh;
+       width: 100vw;
+       overflow: hidden;
+       color: #2d3436;
+   }
+   
+   /* --- Custom Scrollbar (แถบเลื่อนแต่งสวย) --- */
+   ::-webkit-scrollbar { width: 8px; height: 8px; }
+   ::-webkit-scrollbar-track { background: rgba(0,0,0,0.02); }
+   ::-webkit-scrollbar-thumb { background: #b2bec3; border-radius: 10px; }
+   ::-webkit-scrollbar-thumb:hover { background: #636e72; }
+   
+   /* Layout Grid */
+   .admin-container {
+       display: grid;
+       grid-template-columns: 240px 1fr; /* Sidebar กว้าง 240px */
+       height: 100vh;
+       padding: 15px;
+       gap: 20px;
+       box-sizing: border-box;
+   }
+   
+   /* Glass Effect (พื้นฐาน) */
+   .glass-effect {
+       background: rgba(255, 255, 255, 0.75);
+       backdrop-filter: blur(20px);
+       -webkit-backdrop-filter: blur(20px);
+       border-radius: 20px;
+       border: 1px solid rgba(255, 255, 255, 0.6);
+       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+   }
+   
+   /* =========================================
+      2. SIDEBAR
+      ========================================= */
+   .sidebar {
+       padding: 20px 15px;
+       display: flex;
+       flex-direction: column;
+       height: 100%;
+       box-sizing: border-box;
+       background: rgba(255, 255, 255, 0.85); /* Sidebar สีขาวขุ่น */
+       border-radius: 20px;
+   }
+   
+   .logo-section {
+       text-align: center;
+       margin-bottom: 25px;
+   }
+   
+   /* 🔥 แก้ไขโลโก้ให้เป็นวงกลม */
+   .logo-section img {
+       width: 80px; height: 80px;
+       object-fit: cover;
+       border-radius: 50%; /* เปลี่ยนจาก 20px เป็น 50% เพื่อให้เป็นวงกลม */
+       margin-bottom: 10px;
+       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+       border: 3px solid white;
+   }
+   
+   .logo-text {
+       font-size: 16px; font-weight: 600; color: #2d3436;
+   }
+   
+   .menu-list { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+   
+   .menu-item {
+       display: flex; align-items: center; padding: 12px 15px;
+       text-decoration: none; color: #636e72;
+       border-radius: 12px; transition: 0.3s;
+       font-size: 14px; font-weight: 500;
+   }
+   .menu-item i { font-size: 20px; margin-right: 12px; width: 24px; text-align: center; }
+   
+   .menu-item:hover, .menu-item.active {
+       background: #2d3436; color: white;
+       box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+       transform: translateX(5px);
+   }
+   
+   .logout-btn {
+       margin-top: auto; color: #d63031;
+       background: rgba(214, 48, 49, 0.05);
+   }
+   .logout-btn:hover { background: #d63031; color: white; }
+   
+   /* =========================================
+      3. HEADER (Style: Minimal Accent Border)
+      ========================================= */
+   .main-content {
+       overflow-y: auto; padding-right: 5px;
+       display: flex; flex-direction: column; gap: 15px; /* ลดช่องว่างรวม */
+   }
+   
+   .header-card {
+       display: flex;
+       align-items: center;
+       gap: 20px;
+       /* ไม่มีการ์ด ไม่มีพื้นหลัง */
+       background: transparent;
+       padding: 10px 0 10px 25px; /* เว้นซ้ายไว้ใส่เส้น */
+       box-shadow: none;
+       border: none;
+       /* เส้นสีเน้นด้านซ้าย */
+       
+       margin-bottom: 10px; /* ลดระยะห่างด้านล่าง */
+   }
+   
+   /* ซ่อนพื้นหลังกล่องไอคอน */
+   .header-icon-box {
+       width: 50px; height: 50px;
+       display: flex; align-items: center; justify-content: center;
+       background: transparent;
+       border: 2px solid rgba(255,255,255,0.2); /* ขอบจางๆ */
+       border-radius: 12px;
+   }
+   .header-icon-box svg {
+       stroke: white !important; /* ไอคอนสีขาว */
+       width: 28px; height: 28px;
+   }
+   
+   /* ตัวหนังสือ (สีขาวเพื่อให้อ่านง่ายบนพื้นหลังเข้ม) */
+   /* .header-text-content h1 {
+       margin: 0;
+       font-size: 32px;
+       font-weight: 700;
+       color: white; 
+       text-shadow: 0 2px 10px rgba(0,0,0,0.3); 
+       text-transform: uppercase;
+       letter-spacing: 1px;
+   } */
+
+   .header-text-content h1 {
+    margin: 0;
+    font-size: 42px; /* 🚀 ขยายใหญ่ขึ้นอีกนิดเพื่อความเด่น */
+    font-weight: 800; /* หนาพิเศษ */
+    
+    /* 🔥 การไล่สีแบบ Deep Ocean (น้ำเงินมืด -> ฟ้าคราม) */
+    background: linear-gradient(135deg, #0f2027 0%, #2b4c57 50%, #3d7187 100%);
+    
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    
+    text-transform: uppercase;
+    letter-spacing: 1.5px; /* ห่างนิดๆ ให้ดูไม่อึดอัด */
+    
+    /* ✨ ทีเด็ด: เงา Drop Shadow ยกตัวหนังสือให้ลอย */
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.25));
+}
+
+.header-text-content p {
+    margin: 2px 0 0 0;
+    font-size: 15px;
+    color: #535c68; /* สีเทาอมน้ำเงิน */
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+   /* .header-text-content p {
+       margin: 4px 0 0 0;
+       font-size: 15px;
+       color: rgba(255, 255, 255, 0.8);
+   } */
+   
+   /* =========================================
+      4. SCHEDULE TABLE
+      ========================================= */
+   .schedule-list-section { padding: 25px; }
+   
+   .glass-table {
+       width: 100%; border-collapse: separate; border-spacing: 0 8px;
+   }
+   .glass-table th {
+       text-align: left; padding: 10px 15px;
+       color: #636e72; font-weight: 500; font-size: 13px;
+   }
+   .glass-table td {
+       background: white; padding: 15px;
+       color: #2d3436; font-size: 14px;
+       border-style: solid none; border-color: transparent;
+       transition: 0.2s;
+   }
+   .glass-table td:first-child { border-radius: 10px 0 0 10px; text-align: center; }
+   .glass-table td:last-child { border-radius: 0 10px 10px 0; text-align: center; }
+   .glass-table tr:hover td { transform: scale(1.01); background: #fdfdfd; }
+   
+   .time-badge {
+       background: #e3f2fd; color: #0984e3;
+       padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 13px;
+   }
+   .icon-btn {
+       border: none; background: #f1f2f6; width: 32px; height: 32px;
+       border-radius: 8px; color: #636e72; cursor: pointer;
+       display: inline-flex; align-items: center; justify-content: center;
+       font-size: 16px; transition: 0.2s;
+   }
+   .icon-btn:hover { background: #dfe6e9; color: #2d3436; }
+   .icon-btn.delete:hover { background: #ffeaa7; color: #d63031; }
+   
+   .add-btn {
+       background: #2d3436; color: white; border: none;
+       padding: 10px 20px; border-radius: 30px; cursor: pointer;
+       font-family: 'Kanit'; display: flex; align-items: center; gap: 8px;
+       transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+   }
+   .add-btn:hover { background: black; transform: translateY(-2px); }
+   
+   /* =========================================
+      5. SETTINGS PAGE (COMPACT VERSION)
+      ========================================= */
+   .settings-grid {
+       display: grid;
+       grid-template-columns: 1fr 230px;
+       gap: 15px; /* 🔥 ลดช่องว่างแนวตั้ง */
+       align-items: start;
+   }
+   
+   .settings-col {
+       display: flex; flex-direction: column;
+       gap: 15px; /* 🔥 ลดช่องว่างระหว่างการ์ด */
+   }
+   
+   /* Card Style (Compact) */
+   .setting-card {
+       background: white;
+       border-radius: 18px;
+       padding: 20px; /* 🔥 ลด Padding ภายใน */
+       box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+       border: 1px solid rgba(0,0,0,0.02);
+   }
+   
+   .card-header {
+       display: flex; align-items: center; gap: 10px;
+       font-size: 13px; font-weight: 600; color: #636e72;
+       text-transform: uppercase; margin-bottom: 15px;
+       border-bottom: 1px solid #f1f2f6; padding-bottom: 10px;
+   }
+   
+   .setting-item {
+       display: flex; justify-content: space-between; align-items: center;
+       padding: 12px 0; /* 🔥 ลดความสูงแถว */
+       border-bottom: 1px dashed #f1f2f6;
+   }
+   .setting-item:last-child { border-bottom: none; }
+   
+   .setting-text h4 { margin: 0 0 4px 0; color: #2d3436; font-size: 15px; }
+   .setting-text p { margin: 0; color: #b2bec3; font-size: 12px; }
+   
+   /* Switch (Small) */
+   .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+   .switch input { opacity: 0; width: 0; height: 0; }
+   .slider {
+       position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+       background-color: #dfe6e9; transition: .4s; border-radius: 34px;
+   }
+   .slider:before {
+       position: absolute; content: ""; height: 18px; width: 18px;
+       left: 3px; bottom: 3px; background-color: white; transition: .4s;
+       border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+   }
+   input:checked + .slider { background-color: #0984e3; }
+   input:checked + .slider:before { transform: translateX(20px); }
+   
+   /* Time Input Wrapper (Fix) */
+   #shutdownTimeWrapper {
+       display: flex; align-items: center; justify-content: center;
+       background: #f1f2f6; padding: 4px 10px;
+       border-radius: 8px; margin-top: 8px; width: fit-content;
+   }
+   #shutdownTime {
+       border: none; background: transparent;
+       font-family: 'Kanit'; font-size: 14px;
+       color: #2d3436; width: 90px; outline: none; cursor: pointer; text-align: center;
+   }
+   
+   /* Password Inputs */
+   .minimal-input {
+       width: 100%; background: #f8f9fa; border: 1px solid transparent;
+       padding: 10px 15px; border-radius: 10px;
+       font-family: 'Kanit'; font-size: 13px; outline: none; transition: 0.3s;
+   }
+   .minimal-input:focus { background: white; border-color: #0984e3; box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.1); }
+   
+   .icon-btn-square {
+       width: 42px; height: 42px; background: #2d3436; color: white;
+       border: none; border-radius: 10px; cursor: pointer; font-size: 18px;
+       display: flex; align-items: center; justify-content: center;
+   }
+   .icon-btn-square:hover { background: black; transform: scale(1.05); }
+   
+   /* Logo Uploader (Small) */
+   .logo-card {
+       display: flex; flex-direction: column; align-items: center;
+       text-align: center; height: 100%; justify-content: center;
+   }
+   .logo-preview-wrapper {
+       position: relative; width: 130px; height: 130px; /* 🔥 ขนาดกะทัดรัด */
+       border-radius: 50%; overflow: hidden; border: 5px solid white;
+       box-shadow: 0 8px 20px rgba(0,0,0,0.08); background: #f1f2f6; margin-bottom: 15px;
+   }
+   .logo-preview-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+   .edit-overlay {
+       position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+       background: rgba(0,0,0,0.5); display: flex; flex-direction: column;
+       align-items: center; justify-content: center; color: white;
+       opacity: 0; transition: 0.3s; cursor: pointer;
+   }
+   .logo-preview-wrapper:hover .edit-overlay { opacity: 1; }
+   
+   .minimal-btn {
+       background: #2d3436; color: white; border: none;
+       padding: 8px 20px; border-radius: 20px; font-size: 13px;
+       font-family: 'Kanit'; cursor: pointer; transition: 0.2s;
+   }
+   .minimal-btn:hover { background: black; transform: translateY(-2px); }
+   
+   /* =========================================
+      6. SWEETALERT POPUP
+      ========================================= */
+   div:where(.swal2-container) .swal2-popup.white-glass-popup {
+       background: rgba(255, 255, 255, 0.95) !important;
+       backdrop-filter: blur(20px); border-radius: 30px;
+       padding: 30px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+   }
+   .swal-label { display: block; text-align: left; margin-bottom: 5px; color: #636e72; font-size: 13px; font-weight: 500; }
+   .modern-input {
+       width: 100%; height: 40px; padding: 0 12px;
+       border-radius: 8px; border: 1px solid #dfe6e9;
+       font-family: 'Kanit'; font-size: 14px; box-sizing: border-box;
+   }
+   /* =========================================
+   FILE UPLOAD (แก้ไขตัวหนังสือซ้อน)
+   ========================================= */
+
+/* กล่อง Upload */
+.custom-file-input {
+    position: relative; /* สำคัญ! เพื่อให้ input ลอยทับได้ */
+    display: flex;
+    flex-direction: column; /* เรียงเนื้อหาแนวตั้ง */
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    
+    width: 100%;
+    padding: 35px 20px;
+    box-sizing: border-box;
+    
+    border: 2px dashed #b2bec3; /* เส้นประสีเทา */
+    border-radius: 16px;
+    background: #f8f9fa;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+/* Effect ตอนเอาเมาส์ชี้ */
+.custom-file-input:hover {
+    border-color: #0984e3;
+    background: #f0f8ff; /* สีฟ้าจางๆ */
+    transform: translateY(-2px);
+}
+
+/* 🔥 ซ่อนปุ่ม "เลือกไฟล์" เดิมของ Browser (ตัวปัญหา) */
+.custom-file-input input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0; /* ปรับให้ใส มองไม่เห็น */
+    cursor: pointer;
+    z-index: 10; /* อยู่ชั้นบนสุดเพื่อรับคลิก */
+}
+
+/* จัดแต่งไอคอนและตัวหนังสือด้านใน */
+.custom-file-input i {
+    font-size: 32px;
+    color: #0984e3;
+    margin-bottom: 5px;
+    pointer-events: none; /* คลิกทะลุไปโดน input */
+}
+
+.custom-file-input span {
+    font-size: 14px;
+    color: #636e72;
+    font-weight: 500;
+    pointer-events: none;
+}
+.custom-file-input small {
+    font-size: 12px;
+    color: #b2bec3;
+    pointer-events: none;
+}
+   .day-selector { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+   .day-checkbox span {
+       width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+       border-radius: 8px; background: #f1f2f6; color: #636e72; cursor: pointer;
+   }
+   .day-checkbox input:checked+span { background: #0984e3; color: white; }
+   .save-btn {
+       width: 100%; padding: 12px; background: #2d3436; color: white;
+       border: none; border-radius: 10px; font-size: 14px; cursor: pointer; margin-top: 15px;
+   }
+   .close-btn-popup {
+       position: absolute; top: 15px; right: 15px; width: 30px; height: 30px;
+       border-radius: 50%; background: #f1f2f6; display: flex; align-items: center; justify-content: center;
+       cursor: pointer; color: #636e72;
+   }
+
+
+   .empty-state-card {
+    background: white;
+    border-radius: 18px;     /* ขอบมน */
+    padding: 40px 20px;      /* เว้นระยะด้านในให้ดูโล่ง */
+    text-align: center;      /* จัดกลาง */
+    margin-top: 10px;        /* เว้นห่างจากหัวข้อ */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02); /* เงาบางๆ */
+    
+    /* สไตล์ตัวหนังสือ */
+    color: #b2bec3;          /* สีเทาอ่อนแบบในรูป */
+    font-size: 16px;
+    font-weight: 500;
+    font-family: 'Kanit', sans-serif;
+    
+    /* การจัดวางไอคอนและข้อความ */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.empty-state-card i {
+    font-size: 40px;         /* ขนาดไอคอน */
+    color: #dfe6e9;          /* สีไอคอนจางๆ */
+    margin-bottom: 5px;
+}
+
+/* เปลี่ยนสีชื่อไฟล์เพลง (คอลัมน์ที่ 3) */
+#schedule-section .glass-table td:nth-child(3) {
+    color: #0984e3;        /* 🔥 สีฟ้า Theme หลัก */
+    font-weight: 500;
+    font-family: 'Kanit', sans-serif;
+    letter-spacing: 0.3px;
+    
+    /* ตัดคำถ้ายาวเกินไป (เผื่อชื่อไฟล์ยาวมาก) */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;      /* กำหนดความกว้างสูงสุด */
+}
+
+/* Hover แล้วสีเข้มขึ้น */
+#schedule-section .glass-table tr:hover td:nth-child(3) {
+    color: #00cec9;
+}
+
+/* เปลี่ยนสีชื่อไฟล์เพลง (คอลัมน์ที่ 2) */
+#library-section .glass-table td:nth-child(2) {
+    color: #e30909;        /* 🔥 สีฟ้า Theme หลัก (แก้เป็นสีอื่นได้ตรงนี้) */
+    font-weight: 500;      /* ตัวหนาปานกลาง */
+    font-family: 'Kanit', sans-serif;
+    letter-spacing: 0.3px; /* ระยะห่างตัวอักษรนิดนึงให้อ่านง่าย */
+    cursor: default;       /* เมาส์เป็นรูปปกติ */
+    transition: color 0.2s;
+}
+
+/* (ลูกเล่นเสริม) เอาเมาส์ชี้แล้วสีเข้มขึ้น */
+#library-section .glass-table tr:hover td:nth-child(2) {
+    color: #00cec9;        /* เปลี่ยนเป็นสีฟ้าอมเขียวตอนชี้ */
+    text-shadow: 0 0 10px rgba(0, 206, 201, 0.2); /* มีเงาฟุ้งๆ */
+}
+
+
+/* =========================================
+   FIX: ซ่อน Checkbox (เครื่องหมายถูก)
+   ========================================= */
+
+/* ซ่อนตัว input เดิมทิ้งไปเลย (ให้เหลือแต่ปุ่มกดสวยๆ) */
+.day-checkbox input {
+    display: none; 
+}
+
+/* (เช็คความชัวร์) สไตล์ปุ่มกด */
+.day-checkbox span {
+    width: 40px; 
+    height: 40px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    border-radius: 10px;
+    background: #f1f2f6;      /* สีตอนยังไม่เลือก (สีเทา) */
+    color: #636e72;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.2s;
+    border: 1px solid transparent;
+}
+
+.day-checkbox input:checked + span {
+    background: #0984e3;      
+    color: white;             
+    box-shadow: 0 4px 10px rgba(9, 132, 227, 0.3); 
+    transform: translateY(-2px);
+}
+
+
+
+div:where(.swal2-icon).swal2-success .swal2-success-fix {
+    background-color: transparent !important;
+}
+
+div:where(.swal2-icon).swal2-success .swal2-success-circular-line-left,
+div:where(.swal2-icon).swal2-success .swal2-success-circular-line-right {
+    background-color: transparent !important;
+}
+
+div:where(.swal2-icon).swal2-success .swal2-success-ring {
+    background-color: transparent !important; 
+}
+
+
+
+
+/* 1. ปุ่มยืนยัน (สีแดงสไตล์ iOS Destructive Action) */
+.ios-btn-danger {
+    background-color: #ff3b30 !important; 
+    color: white !important;
+    border-radius: 12px !important;       
+    padding: 12px 30px !important;
+    font-family: 'Kanit', sans-serif !important;
+    font-size: 15px !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(255, 59, 48, 0.3) !important; /* เงาสีแดงฟุ้งๆ */
+    outline: none !important;
+    transition: transform 0.2s !important;
+    margin-right: 10px;
+}
+.ios-btn-danger:hover {
+    background-color: #d63031 !important; 
+    transform: translateY(-2px) !important;
+}
+
+/* 2. ปุ่มยกเลิก (สีเทาพื้นหลังจางๆ) */
+.ios-btn-cancel {
+    background-color: #f2f2f7 !important; 
+    color: #3a3a3c !important;           
+    border-radius: 12px !important;
+    padding: 12px 25px !important;
+    font-family: 'Kanit', sans-serif !important;
+    font-size: 15px !important;
+    border: none !important;
+}
+.ios-btn-cancel:hover {
+    background-color: #e5e5ea !important;
+    color: black !important;
+}
+
+/* 3. ปรับแต่งไอคอน Warning (เครื่องหมายตกใจ) ให้ดู Soft ขึ้น */
+div:where(.swal2-icon).swal2-warning {
+    border-color: #ffcc00 !important; /* สีเหลือง iOS */
+    color: #ffcc00 !important;
+}
+
+/* ดันตัวเลือกเวลาให้แสดงเหนือ Popup Alert */
+.flatpickr-calendar {
+    z-index: 99999 !important;
+    font-family: 'Kanit', sans-serif !important;
+    border-radius: 12px !important;
+}

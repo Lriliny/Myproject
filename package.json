@@ -1,0 +1,50 @@
+{
+  "name": "mnt-school-alarm",
+  "version": "1.0.0",
+  "description": "โปรแกรมเสียงตามสายโรงเรียนบ้านแม่นาเติง",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win --x64"
+  },
+  "author": "Kru Fluk",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "build": {
+    "appId": "com.mnt.schoolalarm",
+    "productName": "MNT School Alarm",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "public/images/logo.ico" 
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,                
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,    
+      "createStartMenuShortcut": true,  
+      "shortcutName": "MNT Alarm",
+      "deleteAppDataOnUninstall": true,
+
+      "installerIcon": "public/images/logo.ico", 
+      "uninstallerIcon": "public/images/logo.ico"
+
+      
+    }
+  }
+
+  
+}
+
+
+  

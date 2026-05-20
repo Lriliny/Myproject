@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNT School Alarm</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <link rel="stylesheet" href="../css/control.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    
+</head>
+
+<body>
+
+    <div class="admin-container">
+
+        <aside class="sidebar glass-effect">
+            <div class="logo-section"> 
+                <img src="../images/logo.jpg" id="sidebarLogo" class="app-logo" onerror="this.src='https://via.placeholder.com/80'">
+                <div class="logo-text">MNT Control</div>
+            </div>
+
+            <nav class="menu-list">
+                <a href="#" class="menu-item active" onclick="switchTab(this, 'schedule-section')">
+                    <i class='bx bxs-dashboard'></i> ตั้งเวลาเสียง
+                </a>
+
+                <a href="#" class="menu-item" onclick="switchTab(this, 'library-section')">
+                    <i class='bx bxs-music'></i> คลังเพลง
+                </a>
+
+                <nav class="menu-list">
+                    <a href="#" class="menu-item" onclick="switchTab(this, 'settings-section')">
+                        <i class='bx bxs-cog'></i> ตั้งค่าระบบ
+                    </a>
+                </nav>
+            </nav>
+
+            <a href="#" onclick="confirmLogout()" class="menu-item logout-btn">
+                <i class='bx bx-log-out'></i> ออกจากระบบ
+            </a>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- <header class="top-header">
+                <div>
+                    <h1>จัดการตารางเสียง 🔔</h1>
+                    <p class="subtitle">ตั้งเวลาและอัปโหลดไฟล์เสียงประกาศ</p>
+                </div>
+                <div class="user-profile glass-effect-sm">
+                    <i class='bx bxs-user-circle'></i> Admin
+                </div>
+            </header> -->
+
+            <div class="header-card">
+                <div class="header-icon-box">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="url(#gradient-bell)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <defs>
+                            <linearGradient id="gradient-bell" x1="0" y1="0" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#007AFF" />
+                                <stop offset="100%" stop-color="#5856D6" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </div>
+                <div class="header-text-content">
+                    <h1>จัดการตารางเสียง</h1>
+                    <p>ตั้งเวลาและอัปโหลดไฟล์เสียงประกาศได้ที่นี่</p>
+                </div>
+            </div>
+
+            <section id="schedule-section" class="schedule-list-section glass-effect content-section">
+                <div class="section-title" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class='bx bxs-playlist' style="font-size: 20px;"></i> <h2 style="margin: 0; font-size: 20px; color: #2d3436;">รายการที่ตั้งไว้</h2>
+                    </div>
+
+                    <button onclick="openAddModal()" class="add-btn">
+                        <i class='bx bx-plus-circle'></i> เพิ่มรายการ
+                    </button>
+                </div>
+
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>เวลา</th>
+                            <th>รายการ</th>
+                            <th>ไฟล์เสียง</th>
+                            <th>วัน</th>
+                            <th>จัดการ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="library-section" class="schedule-list-section glass-effect content-section"
+                style="display: none;">
+                <div class="section-title">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class='bx bxs-music' style="font-size: 20px;"></i> <h2 style="margin: 0; font-size: 20px; color: #2d3436;">คลังเพลงทั้งหมด</h2>
+                    </div>
+
+                        
+
+                    <p style="font-size: 14px; color: #636e72; margin-top: 5px;">
+                        ไฟล์เสียงทั้งหมดในโฟลเดอร์ <b>appdata/.../sounds</b>
+                    </p>
+                </div>
+
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">ลำดับ</th>
+                            <th style="width: 65%;">ชื่อไฟล์</th>
+                            <th style="width: 20%; text-align: center;">ทดลองฟัง</th>
+                        </tr>
+                    </thead>
+                    <tbody id="libraryTableBody">
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- <section id="settings-section" class="schedule-list-section glass-effect content-section"
+                style="display: none;">
+                <div class="section-title">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class='bx bxs-cog'></i> ตั้งค่าระบบ
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 30px; margin-top: 20px;">
+                    <div style="text-align: center;">
+                        <p style="margin-bottom: 10px; color: #636e72;">โลโก้ปัจจุบัน</p>
+                        <div
+                            style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 5px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.1); margin: 0 auto;">
+                            <img id="currentLogoPreview" src="../images/logo.jpg"
+                                style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                    </div>
+
+                    <div style="flex: 1;">
+                        <label class="swal-label">เปลี่ยนตราโรงเรียน (ไฟล์ .jpg หรือ .png)</label>
+                        <div class="custom-file-input" style="margin-bottom: 10px;">
+                            <input type="file" id="logoInput" accept=".jpg, .jpeg, .png" onchange="previewLogoFile()">
+                            <label for="logoInput" style="width: 100%;">
+                                <i class='bx bxs-image'></i>
+                                <span id="logoFileName">คลิกเพื่อเลือกไฟล์รูปภาพ</span>
+                            </label>
+                        </div>
+
+                        <button onclick="saveSystemSettings()" class="save-btn" style="width: 200px;">
+                            <i class='bx bxs-save'></i> บันทึกการตั้งค่า
+                        </button>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; padding: 25px; background: rgba(255,255,255,0.4); border-radius: 16px;">
+
+                    <div class="section-title" style="margin-bottom: 15px;">
+                        <div style="display: flex; align-items: center; gap: 10px; color: #2d3436;">
+                            <i class='bx bxs-lock-alt' style="font-size: 18px; color: #636e72;"></i>
+                            <span style="font-weight: 500;">เปลี่ยนรหัสผ่าน</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; align-items: flex-end;">
+                        <div style="flex: 1;">
+                            <input type="password" id="newPassword" class="modern-input" placeholder="รหัสผ่านใหม่"
+                                style="background: rgba(255,255,255,0.8);">
+                        </div>
+                        <div style="flex: 1;">
+                            <input type="password" id="confirmPassword" class="modern-input"
+                                placeholder="ยืนยันอีกครั้ง" style="background: rgba(255,255,255,0.8);">
+                        </div>
+                        <button onclick="saveSystemPassword()" class="save-btn"
+                            style="width: auto; margin: 0; padding: 0 20px; height: 40px; background-color: #2d3436; box-shadow: none;">
+                            <i class='bx bx-check'></i> บันทึก
+                        </button>
+                    </div>
+
+                </div>
+
+                <div style="margin-top: 10px; padding-top: 15px; border-top: 1px solid rgba(0,0,0,0.05);">
+
+                    <div class="section-title">
+                        <div style="display: flex; align-items: center; gap: 10px; color: #0984e3;">
+                            <i class='bx bxs-magic-wand'></i> การทำงานอัตโนมัติ
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h4>เปิดโปรแกรมพร้อม Windows</h4>
+                            <p>โปรแกรมจะทำงานทันทีเมื่อเปิดเครื่องคอมพิวเตอร์</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="autoStartToggle" onchange="toggleAutoStart()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div class="setting-info">
+                            <h4>ปิดคอมพิวเตอร์อัตโนมัติ</h4>
+                            <p>สั่ง Shutdown PC ตามเวลาที่กำหนด (เช่น หลังเลิกเรียน)</p>
+
+                            <div id="shutdownTimeWrapper" style="margin-top: 15px; display: none;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <i class='bx bxs-time' style="color: #636e72;"></i>
+                                    <span style="font-size: 14px; color: #2d3436;">เวลาที่จะปิด:</span>
+                                    <input type="time" id="shutdownTime" class="modern-input"
+                                        style="width: 140px; padding: 5px 10px;" onchange="saveShutdownSettings()">
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <label class="switch">
+                            <input type="checkbox" id="autoShutdownToggle" onchange="toggleAutoShutdown()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                </div>
+
+            </section> -->
+
+            <section id="settings-section" class="schedule-list-section glass-effect content-section" style="display: none;">
+    
+                <div class="section-title" style="margin-bottom: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="background: #2d3436; padding: 8px; border-radius: 10px; color: white; display: flex;">
+                            <i class='bx bxs-cog' style="font-size: 20px;"></i>
+                        </div>
+                        <div>
+                            <h2 style="margin: 0; font-size: 20px; color: #2d3436;">ตั้งค่าระบบ</h2>
+                            <p style="margin: 0; font-size: 13px; color: #666b6d;">ตั้งค่าระบบและการทำงานอัตโนมัติ</p>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="settings-grid">
+            
+                    <div class="settings-col">
+                        
+                        <div class="setting-card">
+                            <div class="card-header">
+                                <i class='bx bxs-bolt-circle' style="color: #0984e3;"></i>
+                                <span>การทำงานอัตโนมัติ</span>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <div class="setting-text">
+                                    <h4>Auto Start Program</h4>
+                                    <p>เปิดโปรแกรมทันทีเมื่อเข้า Windows</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="autoStartToggle" onchange="toggleAutoStart()">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+            
+                            <div class="setting-item" style="border: none;">
+                                <div class="setting-text">
+                                    <h4>Auto Shutdown Program</h4>
+                                    <p>ปิดโปรแกรมและคอมพิวเตอร์อัตโนมัติ</p>
+                                                                        <div id="shutdownTimeWrapper" class="time-input-wrapper" style="display: none; align-items: center; gap: 10px;">
+                                        <span id="showShutdownTime" style="font-size: 22px; font-weight: bold; color: #0984e3; letter-spacing: 1px;">
+                                            16:30
+                                        </span>
+                                    
+                                        <button onclick="openShutdownSettings()" style="
+                                            background: #dfe6e9; 
+                                            border: none; 
+                                            border-radius: 6px; 
+                                            padding: 5px 12px; 
+                                            cursor: pointer; 
+                                            color: #2d3436; 
+                                            font-weight: 500;
+                                            font-size: 14px;
+                                            display: flex;
+                                            align-items: center;
+                                            gap: 5px;
+                                        ">
+                                            <i class='bx bxs-edit'></i> แก้ไข
+                                        </button>
+                                    
+                                    </div>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="autoShutdownToggle" onchange="toggleAutoShutdown()">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+            
+                        <div class="setting-card">
+                            <div class="card-header">
+                                <i class='bx bxs-shield-alt-2' style="color: #2d3436;"></i>
+                                <span>เปลี่ยนรหัสผ่าน</span>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                <input type="password" id="newPassword" class="minimal-input" placeholder="รหัสผ่านใหม่">
+                                <input type="password" id="confirmPassword" class="minimal-input" placeholder="ยืนยันอีกครั้ง">
+                                <button onclick="saveSystemPassword()" class="icon-btn-square">
+                                    <i class='bx bx-check'></i>
+                                </button>
+                            </div>
+                        </div>
+            
+                    </div>
+            
+                    <div class="settings-col">
+                        <div class="setting-card logo-card">
+                            <div class="logo-preview-wrapper">
+                                <img id="currentLogoPreview" src="../images/logo.jpg">
+                                <div class="edit-overlay" onclick="document.getElementById('logoInput').click()">
+                                    <i class='bx bxs-camera'></i>
+                                    <span>เปลี่ยนรูป</span>
+                                </div>
+                            </div>
+                            <div style="text-align: center; margin-top: 15px;">
+                                <h3 style="margin: 0; color: #2d3436; font-size: 16px;">School Logo</h3>
+                                <p style="margin: 5px 0 15px 0; color: #b2bec3; font-size: 12px;">รองรับไฟล์ .JPG, .PNG</p>
+                                
+                                <input type="file" id="logoInput" accept=".jpg, .jpeg, .png" hidden onchange="previewLogoFile()">
+                                <button onclick="saveSystemSettings()" class="minimal-btn">
+                                    บันทึกรูปภาพ
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+            
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../js/control.js"></script>
+</body>
+
+</html>
